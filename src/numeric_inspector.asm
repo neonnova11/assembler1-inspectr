@@ -13,13 +13,21 @@ section .data
 
 
 section .bss
-    stored_byte   resq 1        ; resq 1 = reserve 1 quadword (8 bytes)
+    stored_byte   resq 1        
     stored_word   resq 1
     stored_dword  resq 1
     stored_qword  resq 1
     stored_first  resq 1
     stored_second resq 1
 
+
+    result_add       resq 1
+    result_sub       resq 1
+    result_mul       resq 1
+    result_quotient  resq 1
+    result_remainder resq 1
+    result_signed    resq 1
+    result_scaled    resq 1    
 section .text
 global main
 
@@ -27,10 +35,10 @@ main:
     mov rbp, rsp    
 
     
-    movzx rax, byte [byte_value]    ; zero-extend 8 bits to 64 bits
-    movzx rbx, word [word_value]    ; zero-extend 16 bits to 64 bits
-    mov   ecx, [dword_value]        ; writing to ECX automatically clears upper 32 bits of RCX
-    mov   rdx, [qword_value]        ; full 64-bit load
+    movzx rax, byte [byte_value]    
+    movzx rbx, word [word_value]    
+    mov   ecx, [dword_value]
+    mov   rdx, [qword_value]        
     mov   r8,  [first_number]
     mov   r9,  [second_number]
 
@@ -42,7 +50,37 @@ main:
     mov [stored_first],  r8
     mov [stored_second], r9
 
- 
+    mov rax, [first_number]
+    add rax, [second_number]
+    mov [result_add], rax
+
+    
+    mov rax, [first_number]
+    sub rax, [second_number]
+    mov [result_sub], rax
+
+    
+    mov rax, [first_number]
+    imul rax, [second_number]
+    mov [result_mul], rax
+
+    
+    mov rax, [first_number]      
+    xor rdx, rdx                    
+    mov rbx, [second_number]        
+    div rbx                         
+    mov [result_quotient],  rax
+    mov [result_remainder], rdx
+
+    
+    mov rax, [signed_number]
+    add rax, [second_number]
+    mov [result_signed], rax
+
+   
+    mov rax, [first_number]
+    imul rax, rax, MULTIPLIER
+    mov [result_scaled], rax
 
     xor rax, rax                
     ret
