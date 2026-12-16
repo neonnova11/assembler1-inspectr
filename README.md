@@ -139,6 +139,5 @@ Arithmetic results (Memory window, `x/7gd` and `x/7gx`):
 
 10. Instruction pointer and general-purpose registers.** The instruction pointer (`rip`) holds the address of the next instruction to execute. The CPU fetches that instruction, executes it and moves `rip` forward. General-purpose registers (`rax`, `rbx`, `rcx`, `rdx`, `r8`-`r15`, and others) hold data, intermediate results and addresses used by instructions. For example, `div` uses `rax` and `rdx` for its dividend and returns the quotient and remainder there.
 
- F. Reflection
+ F. It work was hard because i learn something new that dont seems like another codes that i see. So i had a some i had to much some error, i write double main and have some another little mistake.
 
-<write 1-2 paragraphs in your own words here>
