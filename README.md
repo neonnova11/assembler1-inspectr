@@ -139,5 +139,9 @@ Arithmetic results (Memory window, `x/7gd` and `x/7gx`):
 
 10. Instruction pointer and general-purpose registers.** The instruction pointer (`rip`) holds the address of the next instruction to execute. The CPU fetches that instruction, executes it and moves `rip` forward. General-purpose registers (`rax`, `rbx`, `rcx`, `rdx`, `r8`-`r15`, and others) hold data, intermediate results and addresses used by instructions. For example, `div` uses `rax` and `rdx` for its dividend and returns the quotient and remainder there.
 
- F. It work was hard because i learn something new that dont seems like another codes that i see. So i had a some i had to much some error, i write double main and have some another little mistake.
+## F. Reflection
+
+During this project, I learned more about Assembly language and how it works. I learned about registers and the `.data`, `.bss`, and `.text` sections. I also learned how to use instructions such as `mov`, `movzx`, and `div`. I understood that registers, memory, and instructions work together. Instructions can take data from memory into a register, perform calculations, and then save the result back to memory.
+
+The work was sometimes difficult. I had problems with a duplicated `main` function, setting up SASM, and reading values in the debugger. I also had some errors in my code, but I tried to find and fix them. Assembly is very different from high-level languages like Python and C. In these languages, many things are simpler and can be done automatically. In Assembly, I have to do more things manually and pay attention to the size of the data. This project helped me understand how a computer works at a lower level.
 
